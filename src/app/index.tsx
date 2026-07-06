@@ -1,98 +1,102 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { Link } from "expo-router";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <View style={styles.container}>
+      <Text style={styles.brand}>Studio Purple</Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <Text style={styles.title}>STOP 999</Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <Text style={styles.subtitle}>
+        Arrête le compteur entre{"\n"}
+        <Text style={styles.highlight}>994 et 998</Text>
+      </Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>🎯 Objectif</Text>
+        <Text style={styles.cardText}>
+          Le compteur défile très vite. Appuie au bon moment pour gagner.
+        </Text>
+      </View>
+
+      <Link href="/game" asChild>
+        <TouchableOpacity style={styles.button}>
+          <Text style={styles.buttonText}>JOUER</Text>
+        </TouchableOpacity>
+      </Link>
+
+      <Text style={styles.footer}>Mini-jeu mobile React Native</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    padding: 24,
+    backgroundColor: "#100018",
+    alignItems: "center",
+    justifyContent: "center",
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  brand: {
+    color: "#b46cff",
+    fontSize: 18,
+    fontWeight: "700",
+    marginBottom: 12,
   },
   title: {
-    textAlign: 'center',
+    color: "#ffffff",
+    fontSize: 56,
+    fontWeight: "900",
+    letterSpacing: 2,
+    marginBottom: 20,
   },
-  code: {
-    textTransform: 'uppercase',
+  subtitle: {
+    color: "#dddddd",
+    fontSize: 22,
+    textAlign: "center",
+    lineHeight: 32,
+    marginBottom: 32,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  highlight: {
+    color: "#c084fc",
+    fontWeight: "900",
+  },
+  card: {
+    width: "100%",
+    backgroundColor: "#21002f",
+    borderRadius: 24,
+    padding: 22,
+    borderWidth: 1,
+    borderColor: "#7c3aed",
+    marginBottom: 34,
+  },
+  cardTitle: {
+    color: "#ffffff",
+    fontSize: 22,
+    fontWeight: "800",
+    marginBottom: 8,
+  },
+  cardText: {
+    color: "#dddddd",
+    fontSize: 16,
+    lineHeight: 24,
+  },
+  button: {
+    backgroundColor: "#7c3aed",
+    paddingVertical: 18,
+    paddingHorizontal: 70,
+    borderRadius: 999,
+  },
+  buttonText: {
+    color: "#ffffff",
+    fontSize: 24,
+    fontWeight: "900",
+  },
+  footer: {
+    marginTop: 28,
+    color: "#8b8b8b",
+    fontSize: 13,
   },
 });

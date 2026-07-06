@@ -8,6 +8,12 @@ node_modules/
 dist/
 web-build/
 expo-env.d.ts
+.expo-shared/
+android/.gradle/
+android/app/build/
+
+ios/build/
+ios/Pods/
 
 # Native
 .kotlin/
@@ -32,7 +38,14 @@ yarn-error.*
 
 # local env files
 .env*.local
+*.log
 
+.env
+.env.*
+.vscode/settings.json
+
+.DS_Store
+Thumbs.db
 # typescript
 *.tsbuildinfo
 
